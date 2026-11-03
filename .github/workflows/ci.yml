@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests (local mock Cloudflare API, no network calls to Cloudflare)
+        run: npm test
+      - name: Help paths
+        run: |
+          node bin/cf-skills.mjs --help
+          for c in audit zones dns waf ratelimit turnstile verify-token; do node bin/cf-skills.mjs "$c" --help > /dev/null; done
+      - name: Cursor rules are in sync with skills
+        run: |
+          node scripts/build-cursor-rules.mjs
+          git diff --exit-code .cursor/rules
+      - name: No secrets committed
+        run: |
+          ! git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '^\.env\.example$'

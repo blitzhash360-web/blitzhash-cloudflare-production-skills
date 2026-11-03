@@ -1,0 +1,12 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars
+
+node_modules/
+coverage/
+.DS_Store
+*.log

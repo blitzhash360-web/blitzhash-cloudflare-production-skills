@@ -1,0 +1,52 @@
+{
+  "name": "blitzhash-cloudflare-production-skills",
+  "version": "1.0.0",
+  "description": "Agent skills (Claude Code, Cursor, Codex) + safe CLI scripts to audit and manage a Cloudflare zone: WAF rules, rate limiting, Turnstile, DNS and subdomains. Dry run by default.",
+  "type": "module",
+  "bin": {
+    "cf-skills": "./bin/cf-skills.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "audit": "node bin/cf-skills.mjs audit",
+    "demo": "node examples/demo.mjs"
+  },
+  "keywords": [
+    "cloudflare",
+    "waf",
+    "turnstile",
+    "dns",
+    "rate-limiting",
+    "claude-skills",
+    "cursor-rules",
+    "ai-agents",
+    "vibe-coding",
+    "security"
+  ],
+  "author": "BlitzHash (https://blitzhash.com)",
+  "license": "MIT",
+  "homepage": "https://blitzhash.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blitzhash360-web/blitzhash-cloudflare-production-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blitzhash360-web/blitzhash-cloudflare-production-skills/issues"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "snippets",
+    "skills",
+    "docs",
+    "examples",
+    "test",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "LICENSE",
+    "README.md"
+  ]
+}

@@ -1,0 +1,11 @@
+---
+description: Safety rules for any Cloudflare change made by the agent (tokens, dry run, confirmation)
+alwaysApply: true
+---
+# Cloudflare change safety
+
+- Read the Cloudflare API token only from `CLOUDFLARE_API_TOKEN` (env or git-ignored .env). Never ask for it in chat, print it, pass it as a flag, or commit it.
+- Use the scripts in this repo (`node bin/cf-skills.mjs ...`) instead of hand-written curl calls, so every change is planned and logged.
+- Every write runs as a dry run first. Show the plan, wait for the user's explicit "yes", then re-run the same command with `--apply --yes`.
+- Never delete DNS records or rules the user did not name. Never request a token with more permissions than docs/TOKEN-PERMISSIONS.md lists.
+- Run `node bin/cf-skills.mjs audit` before and after changes and report the score change.

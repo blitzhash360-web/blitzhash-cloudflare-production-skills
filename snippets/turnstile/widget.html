@@ -1,0 +1,9 @@
+<!-- Turnstile widget: paste inside your <form>. Replace __SITEKEY__ (public, safe to ship). -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<form method="POST" action="/api/contact">
+  <input name="email" type="email" required />
+  <div class="cf-turnstile" data-sitekey="__SITEKEY__" data-action="contact"></div>
+  <button type="submit">Send</button>
+</form>
+<!-- The widget adds a hidden "cf-turnstile-response" field. Your server MUST verify it (see siteverify.mjs). -->

@@ -1,0 +1,122 @@
+{
+ "accountId": "00000000000000000000000000000a11",
+ "zones": [
+  {
+   "id": "00000000000000000000000000000002",
+   "name": "hardened-demo.example",
+   "status": "active",
+   "paused": false,
+   "plan": {
+    "name": "Pro Website"
+   },
+   "name_servers": [
+    "ada.ns.cloudflare.com",
+    "bob.ns.cloudflare.com"
+   ]
+  }
+ ],
+ "zoneData": {
+  "00000000000000000000000000000002": {
+   "settings": {
+    "ssl": "strict",
+    "always_use_https": "on",
+    "min_tls_version": "1.2"
+   },
+   "bot_management": {
+    "fight_mode": true
+   },
+   "dnssec": {
+    "status": "active"
+   },
+   "dns_records": [
+    {
+     "id": "00000000000000000000000000000201",
+     "type": "A",
+     "name": "hardened-demo.example",
+     "content": "198.51.100.20",
+     "proxied": true,
+     "proxiable": true,
+     "ttl": 1
+    },
+    {
+     "id": "00000000000000000000000000000202",
+     "type": "CNAME",
+     "name": "www.hardened-demo.example",
+     "content": "hardened-demo.example",
+     "proxied": true,
+     "proxiable": true,
+     "ttl": 1
+    },
+    {
+     "id": "00000000000000000000000000000203",
+     "type": "CNAME",
+     "name": "app.hardened-demo.example",
+     "content": "cname.demo-host.example",
+     "proxied": true,
+     "proxiable": true,
+     "ttl": 1
+    },
+    {
+     "id": "00000000000000000000000000000204",
+     "type": "MX",
+     "name": "hardened-demo.example",
+     "content": "mx.mail-provider.example",
+     "proxied": false,
+     "proxiable": false,
+     "ttl": 1,
+     "priority": 10
+    }
+   ]
+  }
+ },
+ "rulesets": {
+  "0000000000000000000000000000f001": {
+   "id": "0000000000000000000000000000f001",
+   "zone": "00000000000000000000000000000002",
+   "name": "default",
+   "kind": "zone",
+   "phase": "http_request_firewall_custom",
+   "rules": [
+    {
+     "id": "0000000000000000000000000000c001",
+     "enabled": true,
+     "action": "block",
+     "description": "BlitzHash: block-sensitive-files",
+     "expression": "(http.request.uri.path contains \"/.env\")"
+    },
+    {
+     "id": "0000000000000000000000000000c002",
+     "enabled": true,
+     "action": "managed_challenge",
+     "description": "BlitzHash: challenge-admin",
+     "expression": "(starts_with(http.request.uri.path, \"/admin\"))"
+    }
+   ]
+  },
+  "0000000000000000000000000000f002": {
+   "id": "0000000000000000000000000000f002",
+   "zone": "00000000000000000000000000000002",
+   "name": "default",
+   "kind": "zone",
+   "phase": "http_ratelimit",
+   "rules": [
+    {
+     "id": "0000000000000000000000000000c003",
+     "enabled": true,
+     "action": "block",
+     "description": "BlitzHash: protect-login",
+     "expression": "(http.request.uri.path eq \"/login\")",
+     "ratelimit": {
+      "characteristics": [
+       "cf.colo.id",
+       "ip.src"
+      ],
+      "period": 10,
+      "requests_per_period": 5,
+      "mitigation_timeout": 10
+     }
+    }
+   ]
+  }
+ }
+}

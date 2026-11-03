@@ -1,0 +1,6 @@
+{
+ "demo-founder-app.example": true,
+ "deleted-project.herokuapp.example": false,
+ "cname.demo-host.example": true,
+ "hardened-demo.example": true
+}
