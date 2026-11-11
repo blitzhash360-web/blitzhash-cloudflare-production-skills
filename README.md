@@ -26,7 +26,11 @@ cp .env.example .env   # then set CLOUDFLARE_API_TOKEN=... (.env is git-ignored)
 node bin/cf-skills.mjs audit --zone yourdomain.com
 ```
 
-No Cloudflare account handy? `npm run demo` runs the audit and a dry run against fake data.
+No Cloudflare account handy? Try it in 10 seconds with no clone and no token (fake data, local mock):
+
+```bash
+npx -y github:blitzhash360-web/blitzhash-cloudflare-production-skills demo
+```
 
 Use it from an agent: copy `skills/*` into `~/.claude/skills/` (Claude Code) or keep `.cursor/rules/` + `AGENTS.md` in your project (Cursor, Codex and others), then ask: *"Audit my Cloudflare domain and fix the worst issue."*
 

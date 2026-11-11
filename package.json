@@ -1,6 +1,6 @@
 {
   "name": "blitzhash-cloudflare-production-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agent skills (Claude Code, Cursor, Codex) + safe CLI scripts to audit and manage a Cloudflare zone: WAF rules, rate limiting, Turnstile, DNS and subdomains. Dry run by default.",
   "type": "module",
   "bin": {

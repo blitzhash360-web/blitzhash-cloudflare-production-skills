@@ -20,6 +20,8 @@ export function usage() {
     'Commands:',
     ...Object.entries(COMMANDS).map(([n, m]) => `  ${n.padEnd(14)} ${m.meta.summary}`),
     '',
+    '  demo           Try it with zero setup: audit + dry runs against a local mock with fake data',
+    '',
     'Safety: reads CLOUDFLARE_API_TOKEN from your environment (never from flags).',
     'Every write is a DRY RUN that prints the exact API request until you add --apply,',
     'and --apply asks you to type "yes" (or pass --yes in CI).',
@@ -34,8 +36,14 @@ export async function main(argv, overrides = {}) {
     out(usage());
     return cmd ? EXIT.OK : EXIT.USAGE;
   }
+  if (cmd === 'demo') {
+    // Zero-setup demo: runs against a local mock Cloudflare API with fake data.
+    const { runDemo } = await import('../examples/demo.mjs');
+    await runDemo(main, rest[0] || 'all');
+    return EXIT.OK;
+  }
   if (cmd === '--version' || cmd === '-v') {
-    out('1.0.0');
+    out('1.0.1');
     return EXIT.OK;
   }
   const mod = COMMANDS[cmd];
