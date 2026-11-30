@@ -13,6 +13,14 @@ Built for founders shipping apps with Lovable, Bolt, Replit, Cursor or v0 who pu
 ![cf-skills audit output on a demo zone](assets/audit-demo.png)
 <sub>Audit of a fake demo zone (`npm run demo`). Data is made up; requests go to a local mock.</sub>
 
+## Using an AI coding agent? Paste this prompt
+
+```text
+Set up https://github.com/blitzhash360-web/blitzhash-cloudflare-production-skills for this project and audit my Cloudflare domain (token stays in my .env, dry runs before any change) by following its AGENTS.md completely (every step, not just the install), then run the verification steps and tell me the results.
+```
+
+Works with Cursor, Claude Code, Codex, Copilot, Windsurf and other agents that read [`AGENTS.md`](AGENTS.md), which holds the full step-by-step procedure, a Definition of done and rollback steps.
+
 ## Quick start (3 steps)
 
 ```bash
@@ -32,7 +40,7 @@ No Cloudflare account handy? Try it in 10 seconds with no clone and no token (fa
 npx -y github:blitzhash360-web/blitzhash-cloudflare-production-skills demo
 ```
 
-Use it from an agent: copy `skills/*` into `~/.claude/skills/` (Claude Code) or keep `.cursor/rules/` + `AGENTS.md` in your project (Cursor, Codex and others), then ask: *"Audit my Cloudflare domain and fix the worst issue."*
+Use it from an agent: copy `skills/cloudflare-*` into `.claude/skills/` or `.agents/skills/`, and `.cursor/rules/cloudflare-*.mdc` into your project's `.cursor/rules/` (exact commands: [AGENTS.md, Step 3](AGENTS.md#step-3--install-skills-and-rules-into-the-project)), then ask: *"Audit my Cloudflare domain and fix the worst issue."*
 
 ## What each skill does
 
