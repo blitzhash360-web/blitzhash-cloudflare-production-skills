@@ -1,0 +1,9 @@
+# BlitzHash Production Skills for Cloudflare
+
+> Agent skills, Cursor rules and a zero-dependency Node CLI (cf-skills) that audit and harden a Cloudflare zone via the official API: security audit score, DNS records, WAF custom rules from safe templates, rate limiting, Turnstile. Token only from env; every write is a dry run until --apply.
+
+An AI agent asked to set this up should follow AGENTS.md: install skills/rules, have the user create a scoped token into a git-ignored .env (never via chat), `verify-token`, `audit --zone`, apply approved fixes via dry run then `--apply --yes`, re-audit, report.
+
+- [AGENTS.md](https://github.com/blitzhash360-web/blitzhash-cloudflare-production-skills/blob/main/AGENTS.md): setup procedure, safety rules, Definition of done
+- [docs/TOKEN-PERMISSIONS.md](https://github.com/blitzhash360-web/blitzhash-cloudflare-production-skills/blob/main/docs/TOKEN-PERMISSIONS.md): minimal token permissions
+- [docs/SAFETY.md](https://github.com/blitzhash360-web/blitzhash-cloudflare-production-skills/blob/main/docs/SAFETY.md): safety model
