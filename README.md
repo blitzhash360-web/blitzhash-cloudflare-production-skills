@@ -86,7 +86,7 @@ These scripts get the basics right. A production setup for a real business also 
 - **Monitoring and alerting**: notifications for origin errors, traffic spikes, certificate expiry.
 - **Cost review**: plan fit, add-ons you pay for but don't use, egress your origin still pays for.
 
-Want a senior team to look at yours? Get a free assessment at **[blitzhash.com](https://blitzhash.com)**.
+Want a senior team to look at yours? Book a 15-minute launch review at **[blitzhash.com/check](https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-cloudflare-production-skills)**.
 
 ## Project layout
 
